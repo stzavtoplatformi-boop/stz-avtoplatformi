@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileBookingBar } from "@/components/layout/MobileBookingBar";
 import { CONSENT_DEFAULT_SCRIPT } from "@/lib/cookie-consent";
+import { seo } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
@@ -41,25 +42,41 @@ const shareImage = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteConfig.name} — наем на автомобилни платформи`,
-    template: `%s | ${siteConfig.name}`,
+    default: seo.titleDefault,
+    template: seo.titleTemplate,
   },
-  description: siteConfig.description,
+  description: seo.description,
+  keywords: [...seo.keywords],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "Автомобилни платформи под наем",
   openGraph: {
     type: "website",
     locale: "bg_BG",
     siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: seo.titleDefault,
+    description: seo.description,
+    url: siteUrl,
     images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
+    title: seo.titleDefault,
+    description: seo.description,
     images: [shareImage.url],
   },
   alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

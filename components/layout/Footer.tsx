@@ -9,7 +9,8 @@ export function Footer() {
         <div>
           <p className="font-display text-lg text-white">{siteConfig.name}</p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed">
-            Автомобилни платформи под наем — краткосрочно и дългосрочно.
+            Платформи за коли под наем в Стара Загора — краткосрочно и
+            дългосрочно.
           </p>
         </div>
         <div className="text-sm leading-7">

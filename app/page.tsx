@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FaqSection } from "@/components/home/FaqSection";
 import { Hero } from "@/components/home/Hero";
 import { IncludedSection } from "@/components/home/IncludedSection";
@@ -5,7 +6,24 @@ import { PlatformCard } from "@/components/platform/PlatformCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { getPlatforms } from "@/lib/platforms";
+import {
+  faqPageJsonLd,
+  localBusinessJsonLd,
+  seo,
+} from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: { absolute: seo.titleDefault },
+  description: seo.description,
+  keywords: [...seo.keywords],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: seo.titleDefault,
+    description: seo.description,
+    url: "/",
+  },
+};
 
 export default async function HomePage() {
   let platforms: Awaited<ReturnType<typeof getPlatforms>> = [];
@@ -15,17 +33,8 @@ export default async function HomePage() {
     platforms = [];
   }
 
-  const localBusinessLd = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: siteConfig.name,
-    description: siteConfig.description,
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    address: siteConfig.address,
-    url: process.env.NEXT_PUBLIC_SITE_URL,
-    image: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/images/logo-photo.jpg`,
-  };
+  const localBusinessLd = localBusinessJsonLd();
+  const faqLd = faqPageJsonLd();
 
   return (
     <>
@@ -33,14 +42,23 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
       <Hero />
 
       <section id="platformi" className="border-b border-silver bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
           <SectionHeading
-            title="Платформите"
-            description="Сравнение по размери, товароносимост и начална дневна цена."
+            title="Платформи за коли в Стара Загора"
+            description="Автомобилни платформи под наем — сравнение по размери, товароносимост и цена от ден."
           />
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-steel">
+            СТЗ Автоплатформи отдава платформи в Стара Загора за превоз на
+            автомобили, техника и товари. Изберете равна 5 м, компактна 4.5 м
+            или дълга 6 м платформа и резервирайте онлайн.
+          </p>
           <div className="mt-10 flex flex-col gap-5">
             {platforms.length === 0 ? (
               <p className="border border-silver bg-warm p-4 text-sm text-steel">
@@ -106,7 +124,10 @@ export default async function HomePage() {
 
       <section id="kontakti" className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14 md:px-6 md:py-20">
-          <SectionHeading title="Контакти" />
+          <SectionHeading
+            title="Контакти"
+            description="Вземане на платформа в Стара Загора — обадете се или пишете във Viber."
+          />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <div className="border border-silver p-6">
               <dl className="space-y-4 text-sm">

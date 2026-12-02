@@ -7,6 +7,7 @@ import {
   getPlatformBySlug,
 } from "@/lib/platforms";
 import { fromDailyPrice } from "@/lib/pricing";
+import { platformSeo, siteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,22 +18,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
     const p = await getPlatformBySlug(slug);
-    if (!p) return { title: "Платформа" };
+    if (!p) return { title: "Платформа Стара Загора" };
+    const meta = platformSeo(p.name, p.description);
+    const url = `${siteUrl()}/platformi/${p.slug}`;
     return {
-      title: p.name,
-      description: p.description,
+      title: meta.title,
+      description: meta.description,
+      keywords: [
+        p.name,
+        "платформа Стара Загора",
+        "платформи за коли",
+        "автомобилни платформи под наем",
+      ],
+      alternates: { canonical: url },
       openGraph: {
-        title: p.name,
-        description: p.description,
+        title: meta.title,
+        description: meta.description,
+        url,
         images: [{ url: "/images/logo-photo.jpg", alt: siteConfig.name }],
       },
       twitter: {
         card: "summary_large_image",
+        title: meta.title,
+        description: meta.description,
         images: ["/images/logo-photo.jpg"],
       },
     };
   } catch {
-    return { title: "Платформа" };
+    return { title: "Платформа Стара Загора" };
   }
 }
 

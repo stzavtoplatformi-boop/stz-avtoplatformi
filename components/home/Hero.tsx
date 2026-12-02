@@ -8,7 +8,8 @@ import { siteConfig } from "@/lib/site-config";
 const HEADLINE_BASE = "Автомобилни платформи под наем";
 const HEADLINE_ACCENT = " в Стара Загора";
 const HEADLINE = `${HEADLINE_BASE}${HEADLINE_ACCENT}`;
-const TAGLINE = "Бърза резервация онлайн или по телефона";
+const TAGLINE =
+  "Платформи за коли — бърза резервация онлайн или по телефона";
 
 function renderTypedHeadline(typed: string) {
   if (typed.length <= HEADLINE_BASE.length) {

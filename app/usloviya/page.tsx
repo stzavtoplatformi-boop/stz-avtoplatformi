@@ -4,7 +4,9 @@ import { termsSections, termsTitle } from "@/lib/terms";
 
 export const metadata: Metadata = {
   title: "Общи условия",
-  description: "Общи условия за използване на уебсайта на СТЗ Автоплатформи.",
+  description:
+    "Общи условия за наем на автомобилни платформи в Стара Загора — СТЗ Автоплатформи.",
+  alternates: { canonical: "/usloviya" },
 };
 
 export default function TermsPage() {
